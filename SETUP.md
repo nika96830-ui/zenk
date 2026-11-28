@@ -2,14 +2,17 @@
 
 Zenk is a Vite + React web app (also packaged for mobile with Capacitor) with a Supabase backend.
 
-## 1. Database
+## 1. Choose the environment and verify the database
 
-Open Supabase → SQL Editor, paste `supabase-schema.sql`, click Run.
-Apply the database migrations in order, including the migration that removes legacy payment fields.
+**Existing environments are not fresh installations.** Verify the project reference, migration history, current schema, RLS, grants, Storage policies and backup/recovery plan before applying SQL. Do not replay `supabase-schema.sql`, recreate existing tables/policies/functions, or run a database reset against an existing project. Use the SQL Editor only for reviewed SQL targeting the intended environment.
 
-Create a **private** Storage bucket named `recordings` (the schema only adds the access policies, not the bucket itself).
+For a new, empty development database only, follow the repository's schema and migration order. Check the migration history before applying further migrations; an equivalent migration may already exist under a different timestamp. The legacy Stripe retirement migration preserves historical billing data and existing plan values; it does not delete legacy billing columns.
 
-## 2. App keys (public)
+Ensure a **private** Storage bucket named `recordings` exists (the schema adds access policies, not the bucket itself). Verify existing bucket privacy and ownership policies before changing them.
+
+Keep test and production databases separate. Before a production schema change, verify a usable backup, rehearse changes in an isolated compatible environment, and establish a rollback procedure.
+
+## 2. Public app configuration
 
 Copy `.env.example` to `.env` and fill:
 
@@ -18,48 +21,59 @@ VITE_SUPABASE_URL=https://YOUR-PROJECT.supabase.co
 VITE_SUPABASE_ANON_KEY=your_anon_key
 ```
 
-Only public values go here. Never put the OpenAI key, the Supabase service role key in `.env` or in the client.
+Only public values go here. Never put OpenAI keys, Supabase service role/secret keys, or payment secrets in the client, a VITE_ variable, source control, or chat. Verify the URL and public key belong to the same intended environment.
 
 ## 3. Server secrets (Supabase)
 
-```
+Check whether the required secret already exists in the correct project's Edge Function Secrets dashboard before creating or replacing it. Do not display existing values. Set `OPENAI_API_KEY` only in server-side Supabase secrets.
+
+If configuring via CLI, verify the target project first:
+
+```sh
 npx supabase login
 npx supabase link --project-ref YOUR_PROJECT_REF
-npx supabase secrets set OPENAI_API_KEY=<your_openai_api_key>
 ```
 
-## 4. Deploy functions
+Use the project's Secrets dashboard to enter the key directly, or the CLI's documented secure input method. Avoid putting literal secrets in shell history.
 
-`supabase/config.toml` keeps JWT verification enabled for both supported functions.
+## 4. Edge Functions
 
+`supabase/config.toml` enables JWT verification for `process-meeting` and `export-tasks`. See `docs/EDGE_FUNCTIONS.md`.
+
+Compare deployed functions with the tested candidate, preserve their previous source/configuration for rollback, and deploy to a compatible test environment first. Verify exact allowed frontend origins, JWT enforcement, ownership, upload and export flows. Only after acceptance, deploy the approved versions to the explicitly selected production project.
+
+```sh
+npx supabase functions deploy process-meeting --project-ref YOUR_PROJECT_REF
+npx supabase functions deploy export-tasks --project-ref YOUR_PROJECT_REF
 ```
-npx supabase functions deploy process-meeting
-npx supabase functions deploy export-tasks
-```
 
-See `docs/EDGE_FUNCTIONS.md` for details.
-
-After releasing, delete the previously deployed `create-checkout` and `stripe-webhook` Edge Functions and remove legacy Stripe secrets from the Supabase project. Also disable any Stripe webhook in its own dashboard; deleting code alone does not undeploy remote endpoints.
+**Do not delete payment endpoints or secrets based solely on this file.** An endpoint named `create-checkout` is not necessarily Stripe; inspect its deployed implementation and dependencies first. Existing production billing and test-only Stripe integration are separate. Retire endpoints and disable provider webhooks only after confirming the provider, dependencies, outstanding subscription events, backup and rollback plan. Preserve billing history.
 
 ## 5. Run locally
 
-```
-npm install
+Use Node.js 22 or a compatible newer version consistent with CI. Install the committed dependency lockfile:
+
+```sh
+npm ci
 npm run dev
 ```
 
+Before deployment, run the repository's CI checks, including TypeScript, build, Edge Function validation, regression tests and isolated database tests. Mocked audio and isolated tests do not replace real device and hosted end-to-end acceptance.
+
 ## 6. Deploy web (Vercel)
 
-Framework preset: Vite (see `vercel.json`). Add env vars `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY`.
+Framework preset: Vite (see `vercel.json`). Configure `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` for the correct Vercel environment. Preview deployments must use the intended test backend before exercising write or billing scenarios. Keep payment sandbox flags and keys out of production.
+
+Verify preview build, authentication, protected routes, exact CORS origins, recording/upload, transcription, tasks and export before promoting. Record the previous production deployment for rollback.
 
 ## 7. Mobile (Capacitor)
 
-App id: `app.zenk.mobile`, app name: `Zenk` (see `capacitor.config.ts`).
-The Capacitor CLI is not in `devDependencies` yet; install it before using `npx cap`:
+App id: `app.zenk.mobile`, app name: `Zenk` (see `capacitor.config.ts`). Capacitor CLI is already in devDependencies. Install platform packages compatible with the existing Capacitor 7 dependencies only if they are absent, and add native platforms only if not already present.
 
-```
-npm install -D @capacitor/cli@7
+```sh
+npm ci
 npm run build
-npx cap add android   # and/or: npx cap add ios
 npx cap sync
 ```
+
+For a new native platform, install the matching `@capacitor/android` or `@capacitor/ios` dependency and use `npx cap add android` or `npx cap add ios` before syncing. Android requires its native toolchain; iOS builds require macOS and Xcode. Test physical microphone permissions and recording on real devices before release.
