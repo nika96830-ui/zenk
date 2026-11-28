@@ -1,0 +1,24 @@
+{
+  "findings": [
+    {
+      "evidence": [
+        ".agents/evidence/001-baseline-2026-11-28.md"
+      ],
+      "id": "F-001",
+      "impact": "GitHub сообщает startup_failure для 35561b81da3bc7fb3a3387ec5b6095bfcd90c42c и не возвращает задач. Проверки PR #30 не подтверждены.",
+      "project_os_finding_proof": {
+        "capture_input_sha256": "sha256:2948ed07b301bf2ebc6dbfe3b628e530dce102a4d3c0b748d5e6305c1d5add28",
+        "evidence_sha256": {
+          ".agents/evidence/001-baseline-2026-11-28.md": "sha256:7b477290b9327ba1072ca5fde29b0fda046f36bad98cc8816acdb02c940e181c"
+        },
+        "owner": "engineering-project-os",
+        "schema_version": 1
+      },
+      "required_check": "Проверить причину startup_failure в GitHub Actions и получить успешный прогон для точного итогового SHA документации.",
+      "status": "confirmed",
+      "title": "CI документационного PR #30 завершился до запуска задач"
+    }
+  ],
+  "next_id": 2,
+  "schema_version": 1
+}

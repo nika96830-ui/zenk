@@ -1,0 +1,17 @@
+{
+  "schema_version": 2,
+  "execution_state": "running",
+  "active_plan": "001",
+  "next_id": 2,
+  "legacy_closed": {},
+  "legacy_uncontracted": [],
+  "plans": [
+    {
+      "id": "001",
+      "status": "active",
+      "path": ".agents/plans/001-commercial-launch.md",
+      "outcome": "Подготовить проверенный кандидат ZANG к коммерческому запуску с PayPro Global и проверяемым порядком выпуска и отката.",
+      "contract_path": ".agents/plans/001-commercial-launch.contract.json"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "schema_version": 5,
+  "project_os_version": "2.3.0",
+  "mode": "standard",
+  "active_program": null,
+  "installation": "initialized",
+  "generated_on": "2026-11-28",
+  "packs": [
+    "service",
+    "web",
+    "mobile",
+    "data",
+    "delivery"
+  ],
+  "pack_paths": [
+    ".agents/packs/service.md",
+    ".agents/packs/web.md",
+    ".agents/packs/mobile.md",
+    ".agents/packs/data.md",
+    ".agents/packs/delivery.md"
+  ],
+  "overlays": [],
+  "overlay_paths": [],
+  "managed_guidance": {
+    ".agents/WORKFLOW.md": "sha256:eb6b9ff8063c201059edb2d305d01028d75f7ae503ca0993bc2bd935b4db6d30",
+    ".agents/packs/README.md": "sha256:256c78e384ac70756c8192a7d1dae5449de59b86306c83bed2441a55a766cc2f",
+    ".agents/packs/service.md": "sha256:c9846ee0d6509812dc49b4b3d7ac7b161722f3c6fb5acbf8378daca2d5fea8d6",
+    ".agents/packs/web.md": "sha256:b7c14b078bc66311f7602c93127445ea9c70eec73902c9e77f7e2e7a41ecb597",
+    ".agents/packs/mobile.md": "sha256:75653f85bcc653c6d138e1c1821e7bc768d8c85754ee1c100beb42c3c7bbc04d",
+    ".agents/packs/data.md": "sha256:b785ef2be863917ea1b52abcb5e62d5fea29342ec3f913433b7773bfd636de02",
+    ".agents/packs/delivery.md": "sha256:61e4974af6c36377f75f5d5a80a7a9c81b39b1812c56f32205d4076a89336bb6"
+  },
+  "toolchain_signals": [
+    "javascript-typescript"
+  ],
+  "paths": {
+    "context": ".agents/CONTEXT.md",
+    "state": ".agents/STATE.md",
+    "plans": ".agents/plans/index.json",
+    "requests": ".agents/requests.json",
+    "findings": ".agents/findings/findings.json",
+    "evidence": ".agents/evidence",
+    "program": null,
+    "history": null,
+    "history_index": null,
+    "reusable_knowledge": ".agents/knowledge/reusable/failures.json",
+    "project_knowledge": [
+      ".agents/knowledge/project/failures.json"
+    ],
+    "legacy_knowledge": [],
+    "knowledge_coverage": null
+  }
+}

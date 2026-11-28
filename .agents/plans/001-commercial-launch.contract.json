@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "plan_id": "001",
+  "revision": 1,
+  "gates": [
+    {
+      "id": "github-baseline",
+      "condition": "История исправлений, релизный кандидат и результаты CI зафиксированы по проверенным GitHub-источникам.",
+      "evidence_class": "repository",
+      "target": "nika96830-ui/zenk GitHub baseline 2026-11-28",
+      "status": "verified",
+      "evidence": [
+        {
+          "path": ".agents/evidence/001-baseline-2026-11-28.md",
+          "sha256": "sha256:7b477290b9327ba1072ca5fde29b0fda046f36bad98cc8816acdb02c940e181c",
+          "checked_on": "2026-11-28",
+          "target": "nika96830-ui/zenk GitHub baseline 2026-11-28",
+          "revision": 1
+        }
+      ],
+      "next_action": "",
+      "reason": ""
+    },
+    {
+      "id": "production-inventory",
+      "condition": "Сверены live-миграции, права, политики, приватный Storage, версии функций и наличие восстановимой копии.",
+      "evidence_class": "hosted",
+      "target": "production Supabase ZANG, read-only",
+      "status": "pending",
+      "evidence": [],
+      "next_action": "Сверить журнал, определения объектов и метаданные бэкапа с SQL из main и PR #13/#14.",
+      "reason": ""
+    },
+    {
+      "id": "candidate-ci",
+      "condition": "Зафиксированы финальный SHA, зелёный CI с explicit_api_grants и успешный Vercel Preview для этого SHA.",
+      "evidence_class": "hosted",
+      "target": "nika96830-ui/zenk final release candidate",
+      "status": "pending",
+      "evidence": [],
+      "next_action": "Сверить #28 с актуальной main, зафиксировать релизный SHA и собрать статусы CI и Vercel.",
+      "reason": ""
+    },
+    {
+      "id": "candidate-review",
+      "condition": "Проверка исходников и безопасности завершена для финального SHA. Замечания разобраны. При настроенном Codex Review сохранены его отдельные результаты и статусы замечаний.",
+      "evidence_class": "review",
+      "target": "nika96830-ui/zenk final release candidate",
+      "status": "pending",
+      "evidence": [],
+      "next_action": "На финальном коммите проверить требования к ревью, получить результаты проверок и сверить открытые замечания.",
+      "reason": ""
+    },
+    {
+      "id": "auth-data-acceptance",
+      "condition": "Два тестовых аккаунта подтверждают Auth, изоляцию данных, сохранение, офлайн-сценарии и экспорт. Локализация проверена в AZ/EN/TR/RU.",
+      "evidence_class": "integration",
+      "target": "isolated ZANG test environment",
+      "status": "pending",
+      "evidence": [],
+      "next_action": "Проверить Auth, Storage, встречи, задачи, редактирование, экспорт и повторный вход от двух пользователей.",
+      "reason": ""
+    },
+    {
+      "id": "iphone-audio",
+      "condition": "Физический iPhone и реальный M4A подтверждают запись, паузу и остановку, воспроизведение, освобождение микрофона и загрузку аудио.",
+      "evidence_class": "physical",
+      "target": "physical iPhone Safari, ZANG candidate",
+      "status": "pending",
+      "evidence": [],
+      "next_action": "Пройти бесплатную диагностику Safari и затем сверить запись и импорт M4A в изолированной среде.",
+      "reason": ""
+    },
+    {
+      "id": "live-ai",
+      "condition": "На кандидате реальная короткая запись даёт сохранённые транскрипцию Whisper, резюме GPT и задачи с корректными сроками. Подтверждены usage и предел расходов.",
+      "evidence_class": "hosted",
+      "target": "exact ZANG candidate in isolated test environment",
+      "status": "pending",
+      "evidence": [],
+      "next_action": "Зафиксировать утверждённый предел расходов и провести контролируемый тест на кандидате с синтетическими данными пользователя и короткой записью.",
+      "reason": ""
+    },
+    {
+      "id": "usage-entitlements",
+      "condition": "Тарифы и серверные лимиты утверждены и проверены. В учёте нет повторных списаний за одну операцию и обхода лимитов через клиента.",
+      "evidence_class": "integration",
+      "target": "isolated ZANG test environment",
+      "status": "pending",
+      "evidence": [],
+      "next_action": "Подтвердить правила Free и платных тарифов, проверить границы квот, повторы и параллельную обработку.",
+      "reason": ""
+    },
+    {
+      "id": "paypro-acceptance",
+      "condition": "PayPro Global в песочнице подтверждает покупку, подлинность и идемпотентность событий, продление, отмену, возврат и корректные права на тариф.",
+      "evidence_class": "hosted",
+      "target": "PayPro Global sandbox connected to ZANG test environment",
+      "status": "pending",
+      "evidence": [],
+      "next_action": "Собрать подтверждённые sandbox-настройки и прогнать подписку и события с тестовыми аккаунтами.",
+      "reason": ""
+    },
+    {
+      "id": "release-rollback",
+      "condition": "Подготовлены совместимый порядок выпуска, проверяемый план отката, мониторинг и критерии остановки. Согласованы условия коммерческой приёмки и ответственный за решение о запуске.",
+      "evidence_class": "manual",
+      "target": "ZANG launch runbook and owner go/no-go",
+      "status": "pending",
+      "evidence": [],
+      "next_action": "После сверки среды и тестовой приёмки проверить совместимость версий и оформить пакет решения о запуске.",
+      "reason": ""
+    }
+  ]
+}
