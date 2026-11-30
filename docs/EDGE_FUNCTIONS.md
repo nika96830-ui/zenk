@@ -9,7 +9,13 @@ OpenAI key only on Supabase Secrets — never in Vercel or the browser.
 | `process-meeting` | Audio → Whisper → GPT minutes/tasks → DB |
 | `export-tasks` | CSV / Markdown export |
 
-Set the optional `ALLOWED_ORIGIN` Supabase secret to the exact frontend origins permitted to call both functions. Separate multiple origins with commas. For the two public ZANG domains, use `https://zenk-zangui.vercel.app,https://zenk-virid.vercel.app`.
+Set `ALLOWED_ORIGIN` in the production Supabase project to the exact frontend origins permitted to call both functions. The current ZANG production domains use this comma-separated value:
+
+```text
+https://zenk-zangui.vercel.app,https://zang.phoyenix.com,https://zenk-virid.vercel.app
+```
+
+When upgrading from a version that accepts one origin, deploy both functions with JWT verification enabled before updating the setting. Then send `OPTIONS` requests to both functions from each production origin and verify HTTP 200 with a matching `Access-Control-Allow-Origin` header. Check that an unrelated origin returns HTTP 403. Use the test project's own allowed origins in staging.
 
 ## Deploy
 
